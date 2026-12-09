@@ -1,0 +1,72 @@
+{
+  "id": "003",
+  "title": "Where do immune cells come from?",
+  "anchor": "1-origins",
+  "pdf_pages": [
+    54,
+    57
+  ],
+  "book": "Chapter 1, Origins of vertebrate immune cells, figure 1.3",
+  "sources": [
+    [
+      "Ginhoux et al., Science (2010)",
+      "https://doi.org/10.1126/science.1194637"
+    ],
+    [
+      "Laurenti and Göttgens, Nature (2018)",
+      "https://www.nature.com/articles/nature25022"
+    ]
+  ],
+  "next": "Meet the immune cells in the lineage tree",
+  "scenes": [
+    {
+      "visual": "marrow",
+      "heading": "One source of blood cells",
+      "cite": "Janeway Fig. 1.3",
+      "lines": [
+        "An oxygen-carrying red cell and an antibody-making B cell can trace their origins to the same kind of cell.",
+        "It is a hematopoietic stem cell, found in the bone marrow after birth."
+      ]
+    },
+    {
+      "visual": "branch",
+      "heading": "Two broad developmental routes",
+      "cite": "Janeway Fig. 1.3 · Nature",
+      "lines": [
+        "A stem cell can renew itself and produce descendants with more limited options.",
+        "The classic map groups blood cell development into lymphoid and myeloid routes.",
+        "Real development is more flexible than the branches in this simplified diagram."
+      ]
+    },
+    {
+      "visual": "animals",
+      "heading": "Red cells, platelets, white cells",
+      "cite": "Janeway Fig. 1.3",
+      "lines": [
+        "Red blood cells carry oxygen. Platelets are fragments shed by megakaryocytes and help blood clot.",
+        "White blood cells, or leukocytes, support innate and adaptive immunity.",
+        "Among lymphoid cells are B cells, T cells, natural killer cells and other innate lymphoid cells."
+      ]
+    },
+    {
+      "visual": "embryo",
+      "heading": "The embryonic exception",
+      "cite": "Janeway ch. 1 · Science",
+      "lines": [
+        "Some resident immune cells start developing before birth in the yolk sac or fetal liver.",
+        "Microglia are a classic example: their precursors seed the developing brain and can renew locally.",
+        "So the adult marrow diagram describes circulating blood better than it describes every resident immune cell."
+      ]
+    },
+    {
+      "visual": "loop",
+      "heading": "Blood, tissue, lymph",
+      "cite": "Janeway ch. 1 · Fig. 1.3",
+      "lines": [
+        "Immune cells can reside in tissues or travel in blood and lymph.",
+        "Lymphatic vessels drain fluid and carry some immune cells from tissues. Eventually, lymph returns to the blood.",
+        "Next we follow the white blood cell branches and learn what their descendants do."
+      ]
+    }
+  ]
+}

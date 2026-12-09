@@ -1,0 +1,72 @@
+{
+  "id": "001",
+  "title": "How vaccination began",
+  "anchor": "1-intro",
+  "pdf_pages": [
+    48,
+    51
+  ],
+  "book": "Chapter 1 introduction, figures 1.1–1.2",
+  "sources": [
+    [
+      "WHO, History of smallpox vaccination",
+      "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination"
+    ],
+    [
+      "WHO Bulletin, last endemic case",
+      "https://pubmed.ncbi.nlm.nih.gov/6967365/"
+    ]
+  ],
+  "next": "What did antibodies reveal?",
+  "scenes": [
+    {
+      "visual": "shield",
+      "heading": "How vaccination began",
+      "cite": "Janeway Fig. 1.1 · WHO",
+      "lines": [
+        "What if meeting one disease could protect you from another?",
+        "That observation helped launch the science of immunology."
+      ]
+    },
+    {
+      "visual": "history",
+      "heading": "Before Jenner",
+      "cite": "Janeway ch. 1 · WHO",
+      "lines": [
+        "People had long noticed that surviving some infections could protect them later.",
+        "Communities in Asia and elsewhere used variolation against smallpox centuries ago.",
+        "It could confer protection, but it could also cause smallpox."
+      ]
+    },
+    {
+      "visual": "cow",
+      "heading": "A clue from cowpox",
+      "cite": "Janeway Fig. 1.1 · WHO",
+      "lines": [
+        "Edward Jenner noticed that people who had caught cowpox seemed protected against smallpox.",
+        "In 1796 he used cowpox to immunize James Phipps, a child.",
+        "Later, after deliberate exposure to smallpox, the boy did not develop the disease.",
+        "The experiment exposed a child to serious risk and would be ethically unacceptable today."
+      ]
+    },
+    {
+      "visual": "calendar",
+      "heading": "From one case to zero",
+      "cite": "Janeway Fig. 1.2 · WHO",
+      "lines": [
+        "A global campaign combined vaccination with surveillance and containment.",
+        "Ali Maow Maalin survived the last known naturally acquired case, in Somalia in 1977.",
+        "In 1980, the World Health Assembly declared smallpox eradicated."
+      ]
+    },
+    {
+      "visual": "shield",
+      "heading": "Preparation changes the outcome",
+      "cite": "Janeway ch. 1 · WHO",
+      "lines": [
+        "Vaccination prepares adaptive immunity to recognize a future threat.",
+        "How did scientists discover which parts of the immune system provide that protection?"
+      ]
+    }
+  ]
+}

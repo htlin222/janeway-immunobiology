@@ -1,0 +1,238 @@
+"""Deterministic cartoon motion drawn at 720 × 1280 on Actions."""
+from functools import lru_cache
+from math import atan2, cos, pi, sin
+
+from PIL import Image, ImageDraw, ImageFont
+
+INK = "#192838"
+MUTED = "#486070"
+PAPER = "#f8f5e9"
+BLUE = "#74c9e6"
+RED = "#f48e81"
+GOLD = "#ffd979"
+TEAL = "#90d8be"
+VIOLET = "#b4a8eb"
+W, H = 720, 1280
+S = 2
+
+@lru_cache
+def font(size, bold=False):
+    style = "Bold" if bold else "Regular"
+    return ImageFont.truetype(f"/usr/share/fonts/truetype/dejavu/DejaVuSans{'-Bold' if style == 'Bold' else ''}.ttf", size*S)
+
+def scale(points):
+    return tuple(round(x*S) for x in points)
+
+def ease(value):
+    p = max(0, min(1, value))
+    return p*p*(3-2*p)
+
+class Frame:
+    def __init__(self):
+        self.image = Image.new("RGB", (W,H), PAPER)
+        self.d = ImageDraw.Draw(self.image)
+
+    def round(self, bounds, fill, radius=12, edge=None, width=1):
+        self.d.rounded_rectangle(scale(bounds), radius=radius*S, fill=fill, outline=edge, width=width*S)
+
+    def dot(self,x,y,r,fill,edge=None,width=1):
+        self.d.ellipse(scale((x-r,y-r,x+r,y+r)),fill,outline=edge,width=width*S)
+
+    def polygon(self, pts, fill, edge=INK):
+        coords = [scale(p) for p in pts]
+        self.d.polygon(coords,fill)
+        if edge:
+            self.d.line(coords+coords[:1],edge,width=2*S,joint="curve")
+
+    def line(self,pts,fill=INK,width=2):
+        self.d.line([scale(p) for p in pts],fill,width=width*S,joint="curve")
+
+    def arrow(self,a,b,fill=INK):
+        self.line([a,b],fill,2)
+        theta=atan2(b[1]-a[1],b[0]-a[0])
+        pts=[b]+[(b[0]-9*cos(theta+d),b[1]-9*sin(theta+d)) for d in (-.52,.52)]
+        self.polygon(pts,fill,None)
+
+    def text(self,x,y,value,size=12,fill=INK,bold=False,anchor="lt"):
+        self.d.text(scale((x,y)),value,font=font(size,bold),fill=fill,anchor=anchor)
+
+    def wrapped(self,x,y,value,size,width,fill=INK,bold=False,center=False):
+        lines=[""]
+        for word in value.split():
+            candidate=(lines[-1]+" "+word).strip()
+            if font(size,bold).getlength(candidate)>width*S and lines[-1]:
+                lines.append(word)
+            else:
+                lines[-1]=candidate
+        for n,line in enumerate(lines):
+            self.text(x,y+n*(size+5),line,size,fill,bold,"mt" if center else "lt")
+        return len(lines)
+
+    def cell(self,x,y,r,color,nucleus=True,granules=False):
+        self.dot(x+2,y+3,r,"#c3d3d2")
+        self.dot(x,y,r,color,INK,2)
+        if nucleus:
+            self.dot(x-r*.20,y+r*.10,r*.48,VIOLET,INK)
+        self.dot(x-r*.27,y-r*.39,max(2,r*.14),"#fff7d9")
+        if granules:
+            for i in range(8):
+                theta=i*2.4
+                self.dot(x+cos(theta)*r*.71,y+sin(theta)*r*.71,r*.08,INK)
+
+    def microbe(self,x,y,r,angle=0):
+        for i in range(10):
+            theta=angle+i*pi/5
+            a=(x+cos(theta)*r*.78,y+sin(theta)*r*.78)
+            b=(x+cos(theta)*r*1.24,y+sin(theta)*r*1.24)
+            self.line([a,b],INK,2)
+            self.dot(*b,2.5,RED,INK)
+        self.dot(x,y,r,RED,INK,2)
+        for i in range(5):
+            theta=angle+i*2.4
+            self.dot(x+cos(theta)*r*.52,y+sin(theta)*r*.52,max(2,r*.11),"#bf5955")
+
+    def antibody(self,x,y,s,color=GOLD):
+        for fill,width in [(INK,7),(color,4)]:
+            self.line([(x-s,y-s),(x,y),(x+s,y-s)],fill,width)
+            self.line([(x,y),(x,y+s)],fill,width)
+
+def art(f,name,t,p):
+    beat=ease(t/.85)
+    bob=sin(t*2.4)*3
+    label=lambda x,y,value: f.text(x,y,value,12,INK,True,"mt")
+    if name == "shield":
+        f.dot(171,291,87,"#dcefe6")
+        f.microbe(76+52*ease(t/2.2),274+bob,17,t*.22)
+        f.polygon([(170,213),(232,239),(228,304),(207,340),(170,365),(132,340),(113,304),(108,239)],TEAL)
+        f.line([(147,284),(165,303),(201,260)],"#255d55",8)
+        label(171,397,"ADAPTIVE IMMUNITY")
+    elif name == "history":
+        f.line([(58,289),(289,289)],MUTED,2)
+        for i,(x,date,title) in enumerate([(75,"CENTURIES","Observation"),(171,"PRE-1796","Variolation"),(273,"1796","Vaccination")]):
+            f.dot(x,289,14,(BLUE,GOLD,TEAL)[i],INK,2)
+            label(x,245,date)
+            label(x,320,title)
+        f.microbe(169,381+bob,16,t*.5)
+        label(171,423,"VARIOLATION CARRIED RISK")
+    elif name == "cow":
+        f.dot(172,282,84,"#f9e6bd")
+        f.round((93,244,133,278),RED,15,INK,2)
+        f.round((211,244,251,278),RED,15,INK,2)
+        f.polygon([(119,261),(110,223),(147,244),(196,244),(231,222),(225,265)],GOLD)
+        f.round((121,243,222,328),"#fff7df",34,INK,2)
+        f.round((139,294,205,327),RED,14,INK,2)
+        for x in (150,194):
+            f.dot(x,277,4,INK)
+            f.dot(x,311,3,INK)
+        f.microbe(260,345+bob,17,t*.22)
+        label(171,393,"COWPOX  •  1796")
+    elif name == "calendar":
+        for i,(x,year,line) in enumerate([(108,"1977","Last natural case"),(233,"1980","Eradicated")]):
+            f.round((x-53,232,x+53,342),"#fff7db",14,INK,2)
+            f.round((x-53,232,x+53,255),(RED,TEAL)[i],10,INK,2)
+            f.text(x,278,year,27,INK,True,"mt")
+            label(x,368,line)
+        f.arrow((164,284),(175,284))
+    elif name == "transfer":
+        for x,color in ((99,BLUE),(241,TEAL)):
+            f.round((x-32,242,x+32,353),"#f6fcfc",14,INK,2)
+            f.round((x-27,283,x+27,347),color,10)
+            f.round((x-34,235,x+34,255),INK,6)
+        f.arrow((137,293),(201,293))
+        f.antibody(142+50*ease(t/2.5),282+bob,12)
+        label(99,383,"IMMUNE SERUM")
+        label(241,383,"RECIPIENT")
+    elif name == "culture":
+        for x,color in ((105,BLUE),(237,TEAL)):
+            f.dot(x,291,54,color,INK,2)
+            f.dot(x,291,46,"#edf6e7",INK)
+        for i in range(5):
+            f.microbe(84+i*10,276+sin(i*2)*18,5,t*.4)
+        f.antibody(237,285+bob,21)
+        label(105,369,"MICROBES")
+        label(237,369,"VACCINATION")
+    elif name == "bind":
+        y=326-61*ease(t/2.1)
+        f.polygon([(171,234),(188,244),(188,262),(171,272),(154,262),(154,244)],RED)
+        f.antibody(186,y+17,17)
+        label(171,210,"TOXIN")
+        label(171,378,"ANTIBODY")
+    elif name == "complement":
+        f.microbe(171,299,43,t*.09)
+        f.antibody(171,230+bob,16)
+        for i in range(8):
+            theta=i*pi/4
+            r=78-18*ease(t/2.1)
+            f.dot(171+cos(theta)*r,299+sin(theta)*r,7,BLUE,INK)
+        label(171,396,"COMPLEMENT PROTEINS")
+    elif name == "engulf":
+        f.cell(177,296,70,TEAL,True,True)
+        x=64+113*ease(t/3.3)
+        f.microbe(x,287+bob,15-7*ease((t-3)/1.0),t*.5)
+        label(171,401,"PHAGOCYTOSIS")
+    elif name in ("marrow","branch"):
+        f.cell(171,239+bob,38,VIOLET)
+        label(171,293,"BLOOD STEM CELL")
+        for x,color,caption in [(96,BLUE,"LYMPHOID"),(246,RED,"MYELOID")]:
+            f.arrow((171,318),(171+(x-171)*beat,318+34*beat),MUTED)
+            f.cell(x,385,25,color)
+            label(x,425,caption)
+    elif name == "animals":
+        f.cell(76,289+bob,33,RED,False)
+        f.dot(76,289+bob,17,"#f7b2a5",INK)
+        for i in range(4):
+            f.dot(170+cos(i*2.4)*20,290+sin(i*2.4)*23+bob,7,GOLD,INK)
+        f.cell(265,289+bob,34,BLUE,True,True)
+        for x,caption in ((76,"RED CELL"),(170,"PLATELETS"),(265,"WHITE CELL")):
+            label(x,365,caption)
+    elif name == "embryo":
+        f.cell(77,296,32,GOLD)
+        f.arrow((116,296),(178,296))
+        for x,y in [(221,265),(253,267),(209,292),(240,304),(266,295),(224,326),(255,322)]:
+            f.dot(x,y,21,VIOLET,INK)
+        f.cell(236,296,15,TEAL,True,True)
+        label(77,369,"YOLK SAC")
+        label(240,369,"DEVELOPING BRAIN")
+    elif name == "loop":
+        points=[(171,226),(256,346),(85,346)]
+        for i,((x,y),caption,color) in enumerate(zip(points,("BLOOD","TISSUE","LYMPH"),(RED,GOLD,BLUE))):
+            ax,ay=points[(i+1)%3]
+            f.arrow((x+.27*(ax-x),y+.27*(ay-y)),(ax+.27*(x-ax),ay+.27*(y-ay)))
+            f.dot(x,y,36,color,INK,2)
+            label(x,y-5,caption)
+        travel=p*3
+        x,y=points[int(travel)%3]
+        ax,ay=points[(int(travel)+1)%3]
+        q=travel%1
+        f.dot(x+(ax-x)*q,y+(ay-y)*q,4,TEAL,INK)
+    else:
+        raise ValueError(f"Unknown visual {name}")
+
+def compose(spec,scene,number,t,progress,caption):
+    f=Frame()
+    for x in range(11,351,13):
+        for y in range(9,637,13):
+            f.dot(x,y,.48,"#dae1d4")
+    f.text(23,54,"IMMUNOBIOLOGY",12,MUTED,True)
+    f.text(306,54,f"CH. 01 / {spec['id']}",11,MUTED,True,"rt")
+    f.line([(23,75),(306,75)],INK,1)
+    if scene is None:
+        f.text(23,114,"REFERENCES",15,MUTED,True)
+        f.wrapped(23,150,"Janeway’s Immunobiology",25,282,bold=True)
+        f.text(23,216,"Murphy, Weaver & Berg • 10th ed. • 2022",12,MUTED)
+        f.wrapped(23,234,spec["book"],12,280,MUTED)
+        for i,(name,_) in enumerate(spec["sources"]):
+            f.wrapped(23,284+i*36,name,12,283)
+        f.text(23,474,"UP NEXT",11,MUTED,True)
+        f.wrapped(23,496,spec["next"],21,282,bold=True)
+    else:
+        f.wrapped(23,97,scene["heading"],29,285,bold=True)
+        f.round((22,180,319,452),"#edf1e5",21,INK)
+        art(f,scene["visual"],t,progress)
+        f.text(25,466,scene["cite"],10,MUTED,True)
+        if caption:
+            f.round((22,491,319,576),INK,13)
+            f.wrapped(171,505,caption,15,269,"white",True,True)
+    f.round((23,588,317,592),"#ced8ce",2)
+    f.round((23,588,23+294*progress,592),"#408678",2)
+    return f.image

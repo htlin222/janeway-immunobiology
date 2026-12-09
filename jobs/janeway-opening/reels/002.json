@@ -1,0 +1,89 @@
+{
+  "id": "002",
+  "title": "What did antibodies reveal?",
+  "anchor": "1-intro",
+  "pdf_pages": [
+    51,
+    53
+  ],
+  "book": "Chapter 1 introduction and glossary",
+  "sources": [
+    [
+      "Institut Pasteur, Final years",
+      "https://www.pasteur.fr/en/about-us/final-years-1877-1887"
+    ],
+    [
+      "Nobel Prize, Emil von Behring",
+      "https://www.nobelprize.org/prizes/medicine/1901/behring/facts/"
+    ],
+    [
+      "Nobel Prize, Jules Bordet",
+      "https://www.nobelprize.org/prizes/medicine/1919/bordet/facts/"
+    ],
+    [
+      "Nobel Prize, Ilya Mechnikov",
+      "https://www.nobelprize.org/prizes/medicine/1908/mechnikov/facts/"
+    ]
+  ],
+  "next": "Where do immune cells come from?",
+  "scenes": [
+    {
+      "visual": "transfer",
+      "heading": "Can immunity be transferred?",
+      "cite": "Janeway ch. 1 · Nobel Prize",
+      "lines": [
+        "In the eighteen nineties, researchers found that immune serum could transfer temporary protection.",
+        "It was a clue that some immune defenses travel in liquid."
+      ]
+    },
+    {
+      "visual": "culture",
+      "heading": "Microbes and vaccines",
+      "cite": "Janeway ch. 1 · Institut Pasteur",
+      "lines": [
+        "Robert Koch helped establish that specific microbes cause specific diseases.",
+        "Louis Pasteur developed a vaccine for chicken cholera and pioneered rabies vaccination.",
+        "These successes raised a new question. What in the body actually protects us?"
+      ]
+    },
+    {
+      "visual": "transfer",
+      "heading": "Borrowed protection",
+      "cite": "Janeway ch. 1 · Nobel Prize",
+      "lines": [
+        "Emil von Behring and Shibasaburo Kitasato found antitoxic activity in immune animal serum.",
+        "Serum could provide short-lived protection against toxins such as diphtheria or tetanus toxin.",
+        "Paul Ehrlich helped advance diphtheria antiserum as a treatment."
+      ]
+    },
+    {
+      "visual": "bind",
+      "heading": "Specific binding",
+      "cite": "Janeway ch. 1 · Glossary",
+      "lines": [
+        "Antibodies are proteins that bind particular molecular targets called antigens.",
+        "An antibody can neutralize a toxin by binding it.",
+        "Antiserum contains a mixture of antibodies that can recognize different parts of one antigen."
+      ]
+    },
+    {
+      "visual": "complement",
+      "heading": "A second factor in serum",
+      "cite": "Janeway ch. 1 · Nobel Prize",
+      "lines": [
+        "Jules Bordet discovered a heat-sensitive factor in serum that works with antibodies.",
+        "We now call this system complement. Its proteins can help eliminate microbes."
+      ]
+    },
+    {
+      "visual": "engulf",
+      "heading": "A defense already in place",
+      "cite": "Janeway ch. 1 · Nobel Prize",
+      "lines": [
+        "Élie Metchnikoff showed that cells can engulf and digest microbes. This is phagocytosis.",
+        "Phagocytes are part of innate immunity and can respond early.",
+        "Adaptive immunity takes time to develop and targets specific antigens. Both arms work together."
+      ]
+    }
+  ]
+}
