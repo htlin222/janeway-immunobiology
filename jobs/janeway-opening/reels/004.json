@@ -1,0 +1,71 @@
+{
+  "id": "004",
+  "title": "Meet the immune cells in the lineage tree",
+  "anchor": "1-origins",
+  "pdf_pages": [
+    55,
+    58
+  ],
+  "book": "Chapter 1, Origins of vertebrate immune cells, figure 1.3",
+  "sources": [
+    [
+      "Mildner and Jung, Immunity (2014)",
+      "https://pubmed.ncbi.nlm.nih.gov/24837101/"
+    ],
+    [
+      "Laurenti and Göttgens, Nature (2018)",
+      "https://www.nature.com/articles/nature25022"
+    ]
+  ],
+  "next": "When does a microbe become a pathogen?",
+  "scenes": [
+    {
+      "visual": "lymphoid",
+      "heading": "Meet the lymphoid branch",
+      "cite": "Janeway Fig. 1.3",
+      "lines": [
+        "Why do two cells from the same lineage recognize threats so differently?",
+        "B cells develop in bone marrow. T-cell precursors mature in the thymus.",
+        "Both carry diverse antigen receptors. Activated B cells can become antibody-secreting plasma cells, and activated T cells can become specialized effector cells."
+      ]
+    },
+    {
+      "visual": "innate",
+      "heading": "Another kind of lymphoid defense",
+      "cite": "Janeway Fig. 1.3",
+      "lines": [
+        "Natural killer cells and other innate lymphoid cells also belong to the lymphoid family.",
+        "They lack the rearranged, antigen-specific receptors that distinguish B and T cells."
+      ]
+    },
+    {
+      "visual": "granulocytes",
+      "heading": "Three circulating granulocytes",
+      "cite": "Janeway Fig. 1.3",
+      "lines": [
+        "Neutrophils, eosinophils, and basophils are named for the staining properties of granules in their cytoplasm.",
+        "Their irregular nuclei help explain the name polymorphonuclear leukocytes."
+      ]
+    },
+    {
+      "visual": "migration",
+      "heading": "Where myeloid cells mature",
+      "cite": "Janeway Fig. 1.3 · Immunity",
+      "lines": [
+        "Circulating monocytes can enter tissues and become macrophages or monocyte-derived dendritic cells.",
+        "Mast cell precursors also complete maturation in tissues.",
+        "Conventional dendritic cells have their own developmental pathways. Immature dendritic cells sample their surroundings and can mature when they sense infection."
+      ]
+    },
+    {
+      "visual": "engulf",
+      "heading": "The two arms work together",
+      "cite": "Janeway ch. 1",
+      "lines": [
+        "Innate cells respond early and help start many adaptive responses.",
+        "Both arms use some of the same tools to clear threats.",
+        "Now ask a bigger question. Which microbes actually cause damage?"
+      ]
+    }
+  ]
+}

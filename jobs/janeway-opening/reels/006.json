@@ -1,0 +1,62 @@
+{
+  "id": "006",
+  "title": "What protects us before antibodies?",
+  "anchor": "1-2",
+  "pdf_pages": [
+    59,
+    61
+  ],
+  "book": "Chapter 1, section 1-2, figure 1.5",
+  "sources": [
+    [
+      "Ayres and Schneider, Annual Review of Immunology (2012)",
+      "https://doi.org/10.1146/annurev-immunol-020711-075030"
+    ],
+    [
+      "Merle et al., Frontiers in Immunology (2015)",
+      "https://pubmed.ncbi.nlm.nih.gov/26082779/"
+    ]
+  ],
+  "next": "How does a cell know there is danger?",
+  "scenes": [
+    {
+      "visual": "defense",
+      "heading": "Three ways to stay healthy",
+      "cite": "Janeway § 1-2 · Ayres & Schneider",
+      "lines": [
+        "Avoidance reduces exposure. Resistance reduces the burden of a pathogen once it is present.",
+        "Disease tolerance limits harm at a given burden. Tissue repair can contribute to that protection.",
+        "Immunological tolerance is a different concept. It describes restraint of responses to particular antigens, including self."
+      ]
+    },
+    {
+      "visual": "barrier",
+      "heading": "The first layer",
+      "cite": "Janeway Fig. 1.5",
+      "lines": [
+        "Skin and mucosal epithelia form physical barriers.",
+        "Mucosal surfaces also produce antimicrobial molecules that help control microbes at the boundary."
+      ]
+    },
+    {
+      "visual": "complement",
+      "heading": "An immediate chemical defense",
+      "cite": "Janeway Fig. 1.5 · Merle et al.",
+      "lines": [
+        "Complement is a network of proteins in plasma and tissue fluid.",
+        "Some activation pathways work without a specific antibody. Antibodies can also activate complement.",
+        "Complement therefore participates in both innate and adaptive defense."
+      ]
+    },
+    {
+      "visual": "defense",
+      "heading": "Layers work together",
+      "cite": "Janeway Fig. 1.5",
+      "lines": [
+        "If a barrier is breached, resident myeloid and innate lymphoid cells can act rapidly.",
+        "Adaptive responses take longer to develop on first exposure and add highly specific recognition.",
+        "Next, we follow the signals that set early cellular defenses in motion."
+      ]
+    }
+  ]
+}

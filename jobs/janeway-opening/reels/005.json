@@ -1,0 +1,66 @@
+{
+  "id": "005",
+  "title": "When does a microbe become a pathogen?",
+  "anchor": "1-1",
+  "pdf_pages": [
+    58,
+    59
+  ],
+  "book": "Chapter 1, section 1-1, figure 1.4",
+  "sources": [
+    [
+      "Hooper, Littman and Macpherson, Science (2012)",
+      "https://pubmed.ncbi.nlm.nih.gov/22674334/"
+    ]
+  ],
+  "next": "What protects us before antibodies?",
+  "scenes": [
+    {
+      "visual": "barrier",
+      "heading": "A matter of context",
+      "cite": "Janeway § 1-1 · Science",
+      "lines": [
+        "Your gut hosts a huge microbial community. Why does it usually coexist with you?",
+        "Both the location of a microbe and what it does to the host help determine whether it causes disease."
+      ]
+    },
+    {
+      "visual": "classes",
+      "heading": "Four broad groups",
+      "cite": "Janeway Fig. 1.4",
+      "lines": [
+        "In this chapter, Janeway groups pathogens into viruses, bacteria and archaea, fungi, and eukaryotic parasites.",
+        "The last group includes single-celled protozoa as well as multicellular worms."
+      ]
+    },
+    {
+      "visual": "intracellular",
+      "heading": "Damage inside cells",
+      "cite": "Janeway Fig. 1.4",
+      "lines": [
+        "Viruses must replicate inside cells. Some cause cell rupture.",
+        "Some bacteria also live inside cells, and malaria parasites damage infected red blood cells."
+      ]
+    },
+    {
+      "visual": "outside",
+      "heading": "Damage outside cells",
+      "cite": "Janeway Fig. 1.4",
+      "lines": [
+        "Other bacteria and fungi can grow outside cells and invade tissues.",
+        "Microbial toxins can damage tissues and contribute to shock, while infection can trigger the harmful host response seen in sepsis.",
+        "Large parasitic worms can injure tissue through migration and inflammation."
+      ]
+    },
+    {
+      "visual": "barrier",
+      "heading": "Living with microbes",
+      "cite": "Janeway § 1-1 · Science",
+      "lines": [
+        "The skin, mouth, eyes, and gastrointestinal tract all host microbial communities.",
+        "Some microbes even provide a benefit. In ruminants, microbes help digest cellulose.",
+        "In the intestine, mucus helps keep many resident microbes away from the epithelium. Compartment matters."
+      ]
+    }
+  ]
+}

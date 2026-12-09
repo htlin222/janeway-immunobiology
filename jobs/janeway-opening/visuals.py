@@ -57,6 +57,12 @@ class Frame:
         self.d.text(scale((x,y)),value,font=font(size,bold),fill=fill,anchor=anchor)
 
     def wrapped(self,x,y,value,size,width,fill=INK,bold=False,center=False):
+        lines=self.wrap(value,size,width,bold)
+        for n,line in enumerate(lines):
+            self.text(x,y+n*(size+5),line,size,fill,bold,"mt" if center else "lt")
+        return len(lines)
+
+    def wrap(self,value,size,width,bold=False):
         lines=[""]
         for word in value.split():
             candidate=(lines[-1]+" "+word).strip()
@@ -64,9 +70,7 @@ class Frame:
                 lines.append(word)
             else:
                 lines[-1]=candidate
-        for n,line in enumerate(lines):
-            self.text(x,y+n*(size+5),line,size,fill,bold,"mt" if center else "lt")
-        return len(lines)
+        return lines
 
     def cell(self,x,y,r,color,nucleus=True,granules=False):
         self.dot(x+2,y+3,r,"#c3d3d2")
@@ -170,7 +174,15 @@ def art(f,name,t,p):
         x=64+113*ease(t/3.3)
         f.microbe(x,287+bob,15-7*ease((t-3)/1.0),t*.5)
         label(171,401,"PHAGOCYTOSIS")
-    elif name in ("marrow","branch"):
+    elif name == "marrow":
+        f.round((60,224,282,371),"#f7d6c7",48,INK,2)
+        for i in range(9):
+            x=81+(i%3)*81
+            y=248+(i//3)*48
+            f.dot(x,y,8,"#eaadab")
+        f.cell(171,295+bob,48,VIOLET)
+        label(171,405,"HEMATOPOIETIC STEM CELL")
+    elif name == "branch":
         f.cell(171,239+bob,38,VIOLET)
         label(171,293,"BLOOD STEM CELL")
         for x,color,caption in [(96,BLUE,"LYMPHOID"),(246,RED,"MYELOID")]:
@@ -205,6 +217,67 @@ def art(f,name,t,p):
         ax,ay=points[(int(travel)+1)%3]
         q=travel%1
         f.dot(x+(ax-x)*q,y+(ay-y)*q,4,TEAL,INK)
+    elif name in ("lymphoid","innate","granulocytes"):
+        groups = {
+            "lymphoid": [(79,BLUE,"B CELL"),(171,VIOLET,"T CELL"),(263,TEAL,"PLASMA CELL")],
+            "innate": [(108,TEAL,"NK CELL"),(235,BLUE,"OTHER ILCs")],
+            "granulocytes": [(76,GOLD,"NEUTROPHIL"),(172,RED,"EOSINOPHIL"),(269,VIOLET,"BASOPHIL")],
+        }
+        for i,(x,color,caption) in enumerate(groups[name]):
+            y=290+sin(t*2.5+i)*4+15*(1-ease(t-.19*i))
+            f.cell(x,y,32,color,name!="granulocytes",name!="lymphoid")
+            if name == "granulocytes":
+                lobes = (3,2,2)[i]
+                for j in range(lobes):
+                    f.dot(x+(j-(lobes-1)/2)*12,y+sin(j*2)*7,10,"#8068aa",INK)
+            if caption == "PLASMA CELL":
+                for side in (-1,1):
+                    f.antibody(x+side*39,y+sin(t*2)*8,6)
+            label(x,363,caption)
+    elif name == "migration":
+        f.round((46,222,297,277),"#f4cbc5",12,INK)
+        f.round((46,326,297,406),"#cce8df",12,INK)
+        f.arrow((171,276),(171,329),MUTED)
+        f.cell(171,246+111*ease(t/2.8),22,BLUE,True,True)
+        f.text(60,240,"BLOOD",11,INK,True)
+        f.text(60,350,"TISSUE",11,INK,True)
+    elif name == "barrier":
+        f.round((43,280,298,317),"#cde8dc",12)
+        for i in range(7):
+            x=47+i*36
+            f.round((x,318,x+34,365),GOLD,8,INK)
+            f.dot(x+17,349,5,VIOLET,INK)
+        for i in range(6):
+            x=58+i*44
+            y=256+sin(t*2+i)*9
+            f.round((x-9,y-4,x+9,y+4),[BLUE,RED,TEAL][i%3],4,INK)
+        label(171,213,"MICROBES")
+        label(171,293,"MUCUS")
+        label(171,390,"EPITHELIUM")
+    elif name == "classes":
+        f.microbe(101,247+bob,20,t*.27)
+        f.round((208,231+bob,264,263+bob),BLUE,16,INK,2)
+        f.dot(104,358,23,GOLD,INK,2)
+        f.dot(121,337+bob,11,GOLD,INK,2)
+        pts=[(198+j*5,355+sin(t*2+j*.42)*13) for j in range(16)]
+        f.line(pts,INK,8)
+        f.line(pts,VIOLET,5)
+        for x,y,title in [(101,284,"VIRUSES"),(237,284,"BACTERIA / ARCHAEA"),(101,396,"FUNGI"),(237,396,"PARASITES")]:
+            label(x,y,title)
+    elif name in ("intracellular","outside"):
+        f.cell(171,297,74,BLUE)
+        x=68+115*ease(t/2.4) if name=="intracellular" else 261+bob
+        f.microbe(x,272,18,t*.3)
+        if name == "outside":
+            for i in range(4):
+                f.dot(242-9*i,281+i*7,4,RED,INK)
+        label(171,399,"INSIDE A HOST CELL" if name=="intracellular" else "OUTSIDE HOST CELLS")
+    elif name == "defense":
+        for i,(title,color) in enumerate([("AVOIDANCE",BLUE),("RESISTANCE",GOLD),("DISEASE TOLERANCE",TEAL)]):
+            y=221+i*67
+            x=53+15*(1-ease(t-.34*i))
+            f.round((x,y,294,y+46),color,10,INK)
+            label(173,y+16,title)
     else:
         raise ValueError(f"Unknown visual {name}")
 
@@ -226,13 +299,19 @@ def compose(spec,scene,number,t,progress,caption):
         f.text(23,474,"UP NEXT",11,MUTED,True)
         f.wrapped(23,496,spec["next"],21,282,bold=True)
     else:
-        f.wrapped(23,97,scene["heading"],27,285,bold=True)
+        size=27
+        while len(f.wrap(scene["heading"],size,285,True))>2:
+            size-=1
+        f.wrapped(23,97,scene["heading"],size,285,bold=True)
         f.round((22,180,319,452),"#edf1e5",21,INK)
         art(f,scene["visual"],t,progress)
         f.text(25,466,scene["cite"],10,MUTED,True)
         if caption:
             f.round((22,491,319,583),INK,13)
-            f.wrapped(171,501,caption,15,269,"white",True,True)
+            size=15
+            while len(f.wrap(caption,size,269,True))>4:
+                size-=1
+            f.wrapped(171,501,caption,size,269,"white",True,True)
     f.round((23,588,317,592),"#ced8ce",2)
     f.round((23,588,23+294*progress,592),"#408678",2)
     return f.image
