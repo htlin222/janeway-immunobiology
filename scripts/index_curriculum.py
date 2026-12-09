@@ -11,6 +11,7 @@ TOC_FIRST, TOC_LAST = 23, 46
 CHAPTER_START = (48,139,232,375,492,569,672,766,865,997,1111,1220,1360,1518,1593,1707)
 APPENDIX_START = 1817
 GLOSSARY_START = 1971
+GLOSSARY_END = 2097
 HEADING = re.compile(r"^[ \t]*((?:[1-9]|1[0-6]|A)-[1-9]\d*)[ \t]*(?=[A-ZΑ-Ωα-ω])(.+)$", re.M)
 FIGURE = re.compile(r"^\s*Fig(?:ure)?\.?\s+((?:\d{1,2}|A)\.\d+[a-z]?)\b", re.M)
 BLOCK_BREAK = re.compile(r"\n[ \t]*\n")
@@ -202,6 +203,25 @@ def make_plan(chapters, titles, anchors, blocks, authored):
         raise ValueError(f"Teaching blocks have no proposed reel: {sorted(required-covered)[:20]}")
     return plan
 
+def glossary_crossrefs(pages, plan):
+    lookup = {}
+    for row in plan:
+        chapter = row["group"]
+        if chapter.isdigit():
+            if chapter not in lookup:
+                lookup[chapter] = [row["id"],row["id"]]
+            else:
+                lookup[chapter][1] = row["id"]
+    records=[]
+    for number in range(GLOSSARY_START,GLOSSARY_END+1):
+        text = pages[number-1]
+        numbers = set()
+        for refs in re.findall(r"\(Chapters?\s+([\d,\s]+)\)",text):
+            numbers.update(re.findall(r"\d+",refs))
+        records.append({"pdf_page":number,"chapters_and_reel_ranges":
+                        {chapter:lookup[chapter] for chapter in sorted(numbers,key=int) if chapter in lookup}})
+    return records
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf",type=Path)
@@ -214,10 +234,13 @@ def main():
     authored = [json.loads(p.read_text()) for p in Path("jobs/janeway-opening/reels").glob("*.json")]
     plan = make_plan(chapters,titles,anchors,blocks,authored)
     args.out.mkdir(exist_ok=True,parents=True)
-    for filename,rows in [("episode-map.json",plan),("source-ledger.json",blocks)]:
+    glossary = glossary_crossrefs(pages,plan)
+    for filename,rows in [("episode-map.json",plan),("source-ledger.json",blocks),
+                          ("glossary-crossrefs.json",glossary)]:
         (args.out/filename).write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n")
     counts = Counter(row["group"] for row in plan)
-    print(f"{len(titles)} numbered sections; {len(blocks)} source blocks; {len(plan)} planned or scripted reels")
+    teaching = sum(not unit["anchor"].endswith("-references") for unit in blocks)
+    print(f"{len(titles)} numbered sections; {teaching} teaching locators; {len(plan)} reels")
     print(dict(counts))
     lines = ["# Episode map","","Planned episodes use working titles from the source outline. "
              "A source assignment records where the material belongs. It does not establish that a script explains it.","",

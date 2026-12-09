@@ -1,0 +1,62 @@
+{
+  "id": "010",
+  "title": "How does a local alarm recruit help?",
+  "anchor": "1-6",
+  "pdf_pages": [
+    70,
+    72
+  ],
+  "book": "Chapter 1, section 1-6, figure 1.10",
+  "sources": [
+    [
+      "Medzhitov, Nature (2008)",
+      "https://pubmed.ncbi.nlm.nih.gov/18650913/"
+    ],
+    [
+      "Ley et al., Nature Reviews Immunology (2007)",
+      "https://pubmed.ncbi.nlm.nih.gov/17717539/"
+    ]
+  ],
+  "next": "How do innate lymphoid cells join the response?",
+  "scenes": [
+    {
+      "visual": "signals",
+      "heading": "One cell sends the message",
+      "cite": "Janeway § 1-6",
+      "lines": [
+        "A macrophage detecting microbes can release proteins called cytokines.",
+        "Cells respond if they have the appropriate receptors. Different cytokines influence different cells and functions.",
+        "Chemokines are cytokines that guide cell movement."
+      ]
+    },
+    {
+      "visual": "vessel",
+      "heading": "The vessel changes",
+      "cite": "Janeway Fig. 1.10",
+      "lines": [
+        "Inflammatory mediators can increase local blood flow and make vessel walls more permeable.",
+        "Fluid and plasma proteins enter tissue. The endothelium also becomes better at capturing passing leukocytes.",
+        "Increased blood flow contributes to redness and heat. Leakage contributes to swelling, and inflammatory mediators can drive pain."
+      ]
+    },
+    {
+      "visual": "migration",
+      "heading": "Cells follow the signal",
+      "cite": "Janeway Fig. 1.10 · Ley et al.",
+      "lines": [
+        "Leukocytes adhere to the endothelium, then cross the vessel wall and migrate toward chemokine signals.",
+        "In a typical acute bacterial response, neutrophils are recruited early. Monocytes often follow and can differentiate into macrophages."
+      ]
+    },
+    {
+      "visual": "loop",
+      "heading": "Connecting tissue and lymph node",
+      "cite": "Janeway § 1-6",
+      "lines": [
+        "More lymph flow helps carry antigens and cells to draining lymphoid tissue.",
+        "There, an adaptive response can begin. Its effector cells can be recruited back to the affected site.",
+        "Chemokines also help position immune cells in distinct regions within lymphoid organs."
+      ]
+    }
+  ]
+}

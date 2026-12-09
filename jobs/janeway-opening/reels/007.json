@@ -1,0 +1,66 @@
+{
+  "id": "007",
+  "title": "How does a cell know there is danger?",
+  "anchor": "1-3",
+  "pdf_pages": [
+    61,
+    64
+  ],
+  "book": "Chapter 1, section 1-3, figures 1.6–1.7",
+  "sources": [
+    [
+      "Medzhitov, Nature (2008)",
+      "https://pubmed.ncbi.nlm.nih.gov/18650913/"
+    ]
+  ],
+  "next": "Which cells answer the first alarm?",
+  "scenes": [
+    {
+      "visual": "signals",
+      "heading": "Two kinds of warning",
+      "cite": "Janeway Fig. 1.6",
+      "lines": [
+        "A damaged cell and an invading microbe can both raise an alarm.",
+        "Bacterial lipopolysaccharide is one sign of a microbe. ATP released outside a cell can be a sign of tissue damage."
+      ]
+    },
+    {
+      "visual": "recognition",
+      "heading": "Sensors read the warning",
+      "cite": "Janeway § 1-3",
+      "lines": [
+        "Innate sensors use receptors encoded in the inherited genome.",
+        "The receptors detect classes of signals associated with microbes or damage.",
+        "A sensor can respond directly or pass the warning along to other cells."
+      ]
+    },
+    {
+      "visual": "engulf",
+      "heading": "Act on the threat",
+      "cite": "Janeway Fig. 1.6",
+      "lines": [
+        "A macrophage can engulf microbes and use degradative enzymes and reactive oxygen intermediates to kill them.",
+        "Dendritic cells and other sensors can release cytokines that change how neighboring cells behave."
+      ]
+    },
+    {
+      "visual": "signals",
+      "heading": "Pass the message on",
+      "cite": "Janeway Fig. 1.6",
+      "lines": [
+        "Epithelial cells can increase antimicrobial defenses.",
+        "Innate lymphoid cells can respond by releasing cytokines of their own, amplifying the response."
+      ]
+    },
+    {
+      "visual": "tempo",
+      "heading": "Hours, days, and memory",
+      "cite": "Janeway Fig. 1.7",
+      "lines": [
+        "Innate responses can begin immediately or within hours. A first adaptive response usually builds over days.",
+        "Activated B and T cells expand and differentiate. Effector cells and antibodies help clear the infection.",
+        "Memory cells and, in some cases, sustained antibody production can protect against later encounters."
+      ]
+    }
+  ]
+}

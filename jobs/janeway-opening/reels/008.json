@@ -1,0 +1,62 @@
+{
+  "id": "008",
+  "title": "Which cells answer the first alarm?",
+  "anchor": "1-4",
+  "pdf_pages": [
+    64,
+    67
+  ],
+  "book": "Chapter 1, section 1-4, figure 1.8",
+  "sources": [
+    [
+      "Nobel Prize, Scientific background (2011)",
+      "https://www.nobelprize.org/uploads/2013/06/advanced-medicineprize2011.pdf"
+    ],
+    [
+      "Mildner and Jung, Immunity (2014)",
+      "https://pubmed.ncbi.nlm.nih.gov/24837101/"
+    ]
+  ],
+  "next": "How do innate cells recognize microbes?",
+  "scenes": [
+    {
+      "visual": "engulf",
+      "heading": "Macrophages work in tissues",
+      "cite": "Janeway Fig. 1.8",
+      "lines": [
+        "Macrophages are long-lived sentinels in many tissues. Some originate before birth, and others descend from circulating monocytes.",
+        "They engulf microbes and debris, help initiate inflammation, and can present antigen to T cells."
+      ]
+    },
+    {
+      "visual": "granulocytes",
+      "heading": "Neutrophils arrive in numbers",
+      "cite": "Janeway § 1-4",
+      "lines": [
+        "Neutrophils are abundant, generally short-lived granulocytes made in the marrow.",
+        "They ingest microbes and kill them in intracellular compartments using enzymes and other antimicrobial molecules.",
+        "Inherited defects in neutrophil function can leave patients vulnerable to severe infection."
+      ]
+    },
+    {
+      "visual": "release",
+      "heading": "Eosinophils, basophils, mast cells",
+      "cite": "Janeway Fig. 1.8",
+      "lines": [
+        "Eosinophils and basophils contain granules and can contribute to parasite defense and allergic inflammation.",
+        "Mast cell precursors mature in tissues such as skin and airway mucosa.",
+        "When activated, mast cells release mediators such as histamine and proteases that can act rapidly on surrounding tissue and vessels."
+      ]
+    },
+    {
+      "visual": "dendritic",
+      "heading": "Dendritic cells start a response",
+      "cite": "Janeway Fig. 1.8 · Nobel Prize",
+      "lines": [
+        "Ralph Steinman helped discover dendritic cells in the nineteen seventies.",
+        "Immature dendritic cells sample their surroundings. Mature dendritic cells are specialized to present antigen and activate naive T cells.",
+        "That links early sensing to a targeted adaptive response."
+      ]
+    }
+  ]
+}

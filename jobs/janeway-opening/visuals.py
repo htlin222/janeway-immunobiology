@@ -278,6 +278,71 @@ def art(f,name,t,p):
             x=53+15*(1-ease(t-.34*i))
             f.round((x,y,294,y+46),color,10,INK)
             label(173,y+16,title)
+    elif name == "signals":
+        f.cell(72,295,31,TEAL)
+        f.cell(268,295,33,BLUE)
+        f.arrow((112,295),(229,295),MUTED)
+        for i in range(4):
+            x=120+((t*31+i*22)%103)
+            f.dot(x,278+sin(t*3+i)*7,5,GOLD,INK)
+        label(72,361,"SOURCE")
+        label(171,244,"SIGNAL")
+        label(268,361,"RESPONDER")
+    elif name == "recognition":
+        f.round((49,311,291,360),BLUE,16,INK,2)
+        for x in (91,171,251):
+            f.line([(x-10,287),(x,302),(x+10,287)],INK,5)
+            f.line([(x,302),(x,321)],INK,4)
+        y=233+50*ease(t/2.2)
+        f.polygon([(160,y-7),(182,y-7),(171,y+9)],GOLD)
+        label(171,394,"INNATE RECOGNITION RECEPTORS")
+    elif name == "tempo":
+        f.line([(67,280),(279,280)],MUTED,2)
+        for i,(x,title,scale_text,color) in enumerate([
+            (75,"INNATE","Hours",GOLD),(171,"ADAPTIVE","Days",BLUE),(268,"MEMORY","Longer",TEAL)
+        ]):
+            f.dot(x,280,16+5*ease(t-.45*i),color,INK,2)
+            label(x,323,title)
+            f.text(x,343,scale_text,13,MUTED,False,"mt")
+        f.dot(69+206*ease(t/4.2),250,5,RED,INK)
+    elif name == "release":
+        f.cell(113,298,51,VIOLET,True,True)
+        for i in range(7):
+            x=146+min(125,18*i+34*ease(t-.13*i))
+            y=295+sin(i*2)*35
+            f.dot(x,y,6,GOLD,INK)
+        label(171,400,"MEDIATOR RELEASE")
+    elif name == "dendritic":
+        cx,cy=121,286+bob
+        for i in range(8):
+            angle=i*pi/4
+            f.line([(cx,cy),(cx+52*cos(angle),cy+52*sin(angle))],INK,7)
+            f.line([(cx,cy),(cx+48*cos(angle),cy+48*sin(angle))],GOLD,4)
+        f.cell(cx,cy,32,GOLD)
+        f.cell(259-30*ease(t/3),291,34,BLUE)
+        f.dot(165,291,6,RED,INK)
+        label(116,392,"DENDRITIC CELL")
+        label(243,392,"T CELL")
+    elif name == "compartments":
+        f.round((63,219,278,400),BLUE,48,INK,2)
+        f.dot(131,301,36,"#e2f0eb",INK,2)
+        f.dot(131,301,20,"#b8dfd3",INK)
+        for x,y in [(175,225),(139,294),(218,331)]:
+            f.dot(x,y,7+1.5*sin(t*3+x),GOLD,INK)
+        f.text(195,239,"SURFACE",10,INK,True)
+        f.text(103,348,"ENDOSOME",10,INK,True)
+        f.text(194,355,"CYTOSOL",10,INK,True)
+    elif name == "vessel":
+        height=32+12*ease(t/3)
+        f.round((44,274-height,298,274+height),"#f5c6c2",19,INK,2)
+        for i in range(5):
+            x=58+((t*33+i*44)%218)
+            f.cell(x,274+sin(i)*14,11,RED,False)
+        for i in range(5):
+            x=81+42*i
+            y=324+((t*21+13*i)%52)
+            f.dot(x,y,4,BLUE,INK)
+        label(171,395,"FLUID INTO TISSUE")
     else:
         raise ValueError(f"Unknown visual {name}")
 

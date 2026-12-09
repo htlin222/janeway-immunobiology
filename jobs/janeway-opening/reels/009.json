@@ -1,0 +1,62 @@
+{
+  "id": "009",
+  "title": "How do innate cells recognize microbes?",
+  "anchor": "1-5",
+  "pdf_pages": [
+    67,
+    70
+  ],
+  "book": "Chapter 1, section 1-5, figure 1.9",
+  "sources": [
+    [
+      "Janeway, Cold Spring Harbor Symposium (1989)",
+      "https://pubmed.ncbi.nlm.nih.gov/2700931/"
+    ],
+    [
+      "Poltorak et al., Science (1998)",
+      "https://doi.org/10.1126/science.282.5396.2085"
+    ]
+  ],
+  "next": "How does a local alarm recruit help?",
+  "scenes": [
+    {
+      "visual": "recognition",
+      "heading": "Antigen and context",
+      "cite": "Janeway § 1-5 · Janeway 1989",
+      "lines": [
+        "A purified antigen can be recognizable yet elicit a weak response on its own.",
+        "An adjuvant can enhance the response, in part by activating innate sensors that help activate T cells."
+      ]
+    },
+    {
+      "visual": "signals",
+      "heading": "Patterns shared by microbes",
+      "cite": "Janeway § 1-5",
+      "lines": [
+        "Pattern recognition receptors detect features shared by groups of microbes.",
+        "Examples include bacterial lipopolysaccharide, cell-wall material, fungal glucans and some microbial DNA motifs.",
+        "These structures are often conserved. Many different microbes can therefore trigger the same class of sensor."
+      ]
+    },
+    {
+      "visual": "compartments",
+      "heading": "Location changes the message",
+      "cite": "Janeway Fig. 1.9 · Poltorak et al.",
+      "lines": [
+        "Some Toll-like receptors sit at the cell surface, while others work in endosomes.",
+        "A receptor pair called Toll-like receptor one and two recognizes certain bacterial lipopeptides.",
+        "Toll-like receptor four detects bacterial lipopolysaccharide with help from other proteins."
+      ]
+    },
+    {
+      "visual": "compartments",
+      "heading": "Inside the cytosol",
+      "cite": "Janeway Fig. 1.9",
+      "lines": [
+        "Cytosolic receptors include NOD-like receptors that sense material from bacteria.",
+        "Other cytosolic receptors respond to nucleic acids in particular molecular forms or locations.",
+        "Innate sensing also detects signs of tissue damage. The sensor and its location shape what happens next."
+      ]
+    }
+  ]
+}
