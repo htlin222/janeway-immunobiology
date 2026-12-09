@@ -321,7 +321,7 @@ def layers(f, scene, phase, u, t):
         for i,(name,c) in enumerate(rows):
             y=168+i*77
             f.round((0,y,360,y+76),c,0)
-            f.text(25,y+14,name,11,INK,True)
+            f.text(25,y+(5 if i==2 else 14),name,11,INK,True)
         for i in range(8):
             f.round((i*47,344,i*47+43,385),"#f4bb60",8,INK)
         if scene == 1:
@@ -371,6 +371,43 @@ def alarm(f, scene, phase, u, t):
         f.wrapped(x+27,y-8,("Signal","Sensor","Mediator","Target")[i],14,101,WHITE,True)
     x,y=nodes[scene]
     f.dot(x,y,21+4*sin(t*3),None,WHITE)
+    # The relay stays on screen while an inset demonstrates the active step.
+    f.round((195,170,322,317),"#283f57",15)
+    if scene == 0:
+        f.microbe(225,233,16,t*.18)
+        f.cell(286,233,19,VIOLET)
+        f.line([(279,217),(290,226),(280,239),(292,249)],WHITE,2)
+        label(f,225,276,"MICROBE",WHITE,9)
+        label(f,286,276,"DAMAGE",WHITE,9)
+    elif scene == 1:
+        f.round((206,255,311,276),BLUE,7)
+        for cx in (225,257,290):
+            f.line([(cx-7,226),(cx,238),(cx+7,226)],WHITE,3)
+            f.line([(cx,238),(cx,260)],WHITE,3)
+        f.dot(257,193+30*ease(u),7,GOLD,INK)
+        label(f,258,291,"RECEPTOR",WHITE,9)
+    elif scene == 2:
+        motile(f,263,235,33,TEAL,t)
+        if phase == 0:
+            f.microbe(214+46*ease(u),226,9,t*.24)
+            label(f,258,286,"ENGULFMENT",WHITE,9)
+        else:
+            for i in range(4):
+                f.dot(293+18*ease(u),208+16*i,3,BLUE)
+            label(f,258,286,"CYTOKINE RELEASE",WHITE,9)
+    elif phase == 0:
+        for i in range(4):
+            f.round((208+25*i,229,231+25*i,272),GOLD,7,INK)
+            f.dot(220+25*i,253,4,VIOLET,INK)
+            f.dot(220+25*i,222-12*ease(u),3,TEAL)
+        label(f,258,291,"EPITHELIUM",WHITE,9)
+    else:
+        f.cell(255,234,29,BLUE,True,True)
+        for i in range(6):
+            a=i*pi/3
+            r=32+19*ease(u)
+            f.dot(255+r*cos(a),234+r*sin(a),4,GOLD)
+        label(f,258,291,"INNATE LYMPHOID CELL",WHITE,9)
     details = (
         ("Damage or microbes","LPS • extracellular ATP"),
         ("Inherited receptors","Classes of signals","Direct or relayed"),
@@ -492,7 +529,7 @@ def recruit(f, scene, phase, u, t):
         for i in range(8):
             q=ease((u+i*.035)%1)
             f.dot(122+i*9,238+(38+i*5)*q,4,BLUE,INK)
-        label(f,201,191,("CYTOKINES","RECEPTOR MATCH","CHEMOKINE GRADIENT")[phase])
+        label(f,228,175,("CYTOKINES","RECEPTOR MATCH","CHEMOKINE GRADIENT")[phase])
     elif scene==1:
         for i in range(10):
             x=95+(i*31)%217
