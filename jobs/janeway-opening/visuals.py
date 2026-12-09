@@ -226,13 +226,13 @@ def compose(spec,scene,number,t,progress,caption):
         f.text(23,474,"UP NEXT",11,MUTED,True)
         f.wrapped(23,496,spec["next"],21,282,bold=True)
     else:
-        f.wrapped(23,97,scene["heading"],29,285,bold=True)
+        f.wrapped(23,97,scene["heading"],27,285,bold=True)
         f.round((22,180,319,452),"#edf1e5",21,INK)
         art(f,scene["visual"],t,progress)
         f.text(25,466,scene["cite"],10,MUTED,True)
         if caption:
-            f.round((22,491,319,576),INK,13)
-            f.wrapped(171,505,caption,15,269,"white",True,True)
+            f.round((22,491,319,583),INK,13)
+            f.wrapped(171,501,caption,15,269,"white",True,True)
     f.round((23,588,317,592),"#ced8ce",2)
     f.round((23,588,23+294*progress,592),"#408678",2)
     return f.image
