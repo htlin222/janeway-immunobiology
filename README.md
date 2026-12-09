@@ -21,7 +21,7 @@ The [episode map](curriculum/episode-map.md) follows the book from Chapter 1 thr
 
 Each reel package includes a 1080 × 1920 MP4, English SRT file, cover image, scene contact sheet, and a YouTube description with references. The drawings follow the textbook’s visual vocabulary of clean outlines, simplified cell anatomy and color-coded compartments. The frame function, visual match cuts and restrained motion draw on the [mograph-library](https://github.com/htlin222/mograph-library/tree/9c1419fb3f1d77ca2191d326d9b2a5f86daa427f), especially its shared-element transitions and toon-style outlines. The artwork is drawn for this series.
 
-The offline player advances through the opening reels in order. Open `index.html` from the unzipped release bundle. The player links to the video, separate English captions and references for each reel. [Opening release](https://github.com/htlin222/janeway-immunobiology/releases/tag/janeway-opening-001-010)
+The offline player advances through the opening reels in order. Open `index.html` from the unzipped release bundle. The player links to the video, separate English captions and references for each reel. [Redesigned opening release](https://github.com/htlin222/janeway-immunobiology/releases/tag/janeway-opening-redesign)
 
 ## Production
 
