@@ -27,7 +27,9 @@ The offline player advances through the opening reels in order. Open `index.html
 
 Rebuild the index from the workspace root with `python3 scripts/index_curriculum.py ./*.pdf`. Indexing uses Poppler’s `pdftotext`. The source PDF stays in the local workspace, and the curriculum ledger stores locators and fingerprints for teaching passages.
 
-The private GitHub workspace uses the workflow and planner from [action-as-cpu](https://github.com/htlin222/action-as-cpu/tree/1a938ba7d85feb1c764bf2485d5da479794776f4). The job fans out one independent reel to each runner for this opening release. Narration, frame generation, encoding, format checks, and release merging run on GitHub Actions. [Render workflow](.github/workflows/compute.yml)
+This public repository uses the workflow and planner from [action-as-cpu](https://github.com/htlin222/action-as-cpu/tree/1a938ba7d85feb1c764bf2485d5da479794776f4). The job fans out one independent reel to each runner for this opening release. Narration, frame generation, encoding, format checks, and release merging run on standard GitHub-hosted runners. [Render workflow](.github/workflows/compute.yml)
+
+The revised pilot draws its shots from the narration. The vaccination reel uses a historical timeline, the serum reel uses a laboratory bench, the lineage reel opens inside bone marrow, and the inflammation reel follows a blood vessel into tissue. The storyboard code uses narration cue timings for actions such as antibody binding, signal propagation, and leukocyte crossing.
 
 The opening release can be reproduced by dispatching the `compute` workflow on the source revision with job `janeway-opening`, ten shards, and a fresh release tag. The authored JSON files in [the reel directory](jobs/janeway-opening/reels) contain narration, scene names, citations and the closing handoff.
 

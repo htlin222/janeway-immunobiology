@@ -35,7 +35,7 @@ def synthesize(spec, voice, path):
     settings = SynthesisConfig(length_scale=1.01, volume=.76)
     for index, scene in enumerate(spec["scenes"]):
         scene_start = 0 if index == 0 else samples/sample_rate
-        for sentence in scene["lines"]:
+        for phase, sentence in enumerate(scene["lines"]):
             audio = io.BytesIO()
             with wave.open(audio, "wb") as wav:
                 voice.synthesize_wav(sentence, wav, syn_config=settings)
@@ -46,7 +46,7 @@ def synthesize(spec, voice, path):
                 pcm = np.frombuffer(wav.readframes(wav.getnframes()), dtype="<i2")
             start = samples/sample_rate
             samples += len(pcm)
-            cues.append((start, samples/sample_rate, sentence))
+            cues.append((start, samples/sample_rate, sentence, phase))
             chunks.append(pcm.astype(np.float32)/32768)
             pause = int(.18*sample_rate)
             chunks.append(np.zeros(pause, dtype=np.float32))
@@ -107,29 +107,35 @@ def render(spec, voice, out):
                 seconds = frame/FPS
                 while seconds >= scenes[scene_index][1] and scene_index+1 < len(scenes):
                     scene_index += 1
-                while seconds >= cues[cue_index][1] and cue_index+1 < len(cues):
+                while cue_index+1 < len(cues) and seconds >= cues[cue_index+1][0]:
                     cue_index += 1
                 start, end, scene = scenes[scene_index]
-                begin, finish, phrase = cues[cue_index]
+                begin, finish, phrase, phase = cues[cue_index]
+                if begin < start:
+                    phase = 0
                 caption = phrase if begin <= seconds < finish else ""
-                picture = compose(spec,scene,scene_index,seconds-start,seconds/total,caption)
+                position = min(1,max(0,(seconds-begin)/(finish-begin))) if begin >= start else 0
+                picture = compose(spec,scene,scene_index,seconds-start,seconds/total,caption,phase,position)
                 encoder.stdin.write(picture.tobytes())
             encoder.stdin.close()
             if encoder.wait():
                 raise RuntimeError(f"Encoder failed for {spec['id']}")
         verify(mp4)
-        frames = Image.new("RGB",(180*len(scenes), 320),"#fff")
+        frames = Image.new("RGB",(180*len(scenes), 640),"#fff")
         for i,(start,end,scene) in enumerate(scenes):
-            mid = min(start+1.4, (start+end)/2)
-            caption = next((line for a,b,line in cues if a <= mid < b),"")
-            picture = compose(spec,scene,i,mid-start,mid/total,caption)
-            frames.paste(picture.resize((180,320),Image.Resampling.LANCZOS),(180*i,0))
+            scene_cues = [cue for cue in cues if start <= cue[0] < end]
+            marks = [scene_cues[0],scene_cues[-1]] if scene_cues else [(start,end,"",0)]*2
+            for row,(a,b,caption,phase) in enumerate(marks):
+                mid = a+(b-a)*(.36 if row == 0 else .70)
+                picture = compose(spec,scene,i,mid-start,mid/total,caption,phase,(mid-a)/(b-a))
+                frames.paste(picture.resize((180,320),Image.Resampling.LANCZOS),(180*i,320*row))
             if i == 0:
-                compose(spec,scene,i,mid-start,mid/total,"").save(stem.with_suffix(".jpg"),quality=94)
+                a,b,_,phase = marks[0]
+                compose(spec,scene,i,a+(b-a)*.5-start,a/total,"",phase,.5).save(stem.with_suffix(".jpg"),quality=94)
         frames.save(stem.with_suffix(".qa.jpg"),quality=91)
     subtitles = "\n".join(
         f"{i}\n{srt_time(a)} --> {srt_time(b)}\n{textwrap.fill(line, width=44)}\n"
-        for i,(a,b,line) in enumerate(cues,1)
+        for i,(a,b,line,_) in enumerate(cues,1)
     )
     stem.with_suffix(".srt").write_text(subtitles,encoding="utf-8")
     pages = "–".join(map(str,spec["pdf_pages"]))
